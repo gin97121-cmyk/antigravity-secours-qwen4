@@ -6,9 +6,9 @@
 
 | Système | Téléchargement Direct (1 clic) | Compatibilité |
 | :--- | :--- | :--- |
-| 🪟 **Windows** | **[⬇️ Télécharger l'Édition Windows (.zip)](https://github.com/gin97121-cmyk/antigravity-secours-qwen4/releases/download/v2.0.0/Antigravity_Secours_Edition_Partagee_WINDOWS.zip)** | Windows 10 & Windows 11 |
-| 🍎 **Mac (macOS)** | **[⬇️ Télécharger l'Édition Mac (.zip)](https://github.com/gin97121-cmyk/antigravity-secours-qwen4/releases/download/v2.0.0/Antigravity_Secours_Edition_Partagee_MAC.zip)** | MacBook / iMac Apple Silicon (M1, M2, M3, M4) & Intel (`Antigravity Secours.app`) |
-| 🐧 **Linux** | **[⬇️ Télécharger l'Édition Linux (.tar.gz)](https://github.com/gin97121-cmyk/antigravity-secours-qwen4/releases/download/v2.0.0/Antigravity_Secours_Edition_Partagee_LINUX.tar.gz)** | Ubuntu, Linux Mint, Debian, Fedora, Arch, Zorin, Raspberry Pi (`chmod +x` pré-activé) |
+| 🪟 **Windows** | **[⬇️ Télécharger l'Édition Windows (.zip)](https://github.com/user-attachments/files/37076159/Antigravity_Secours_Edition_Partagee_WINDOWS.zip)** | Windows 10 & Windows 11 |
+| 🍎 **Mac (macOS)** | **[⬇️ Télécharger l'Édition Mac (.zip)](https://github.com/user-attachments/files/37076163/Antigravity_Secours_Edition_Partagee_MAC.zip)** | MacBook / iMac Apple Silicon (M1, M2, M3, M4) & Intel (`Antigravity Secours.app`) |
+| 🐧 **Linux** | **[⬇️ Télécharger l'Édition Linux (.tar.gz)](https://github.com/user-attachments/files/37076165/Antigravity_Secours_Edition_Partagee_LINUX.tar.gz)** • **[(.zip)](https://github.com/user-attachments/files/37076171/Antigravity_Secours_Edition_Partagee_LINUX.zip)** | Ubuntu, Linux Mint, Debian, Fedora, Arch, Zorin, Raspberry Pi (`chmod +x` pré-activé) |
 
 ---
 

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity IDE — Secours Hors-Ligne (Qwen 4)</title>
+  <link rel="icon" type="image/png" href="/static/antigravity_qwen4.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="ide-shell" class="ide-shell">
+    <!-- BARRE DE MENU / TITRE SUPÉRIEURE -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <img src="/static/antigravity_qwen4.png" alt="Antigravity" class="app-logo" />
+        <nav class="menubar" id="menubar">
+          <div class="menu-item" data-menu="fichier">
+            <button class="menu-btn" type="button">Fichier</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="new-file">Nouveau fichier <span>Ctrl+N</span></button>
+              <button type="button" data-action="open-folder">Ouvrir dossier…</button>
+              <button type="button" data-action="open-file">Ouvrir fichier…</button>
+              <div class="menu-sep"></div>
+              <button type="button" data-action="save-file">Enregistrer <span>Ctrl+S</span></button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="edition">
+            <button class="menu-btn" type="button">Edition</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="find-in-file">Rechercher dans le fichier <span>Ctrl+F</span></button>
+              <button type="button" data-action="replace-in-file">Remplacer</button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="selection">
+            <button class="menu-btn" type="button">Sélection</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="select-all">Tout sélectionner <span>Ctrl+A</span></button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="affichage">
+            <button class="menu-btn" type="button">Affichage</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="toggle-sidebar">Basculer Explorateur</button>
+              <button type="button" data-action="toggle-bottom">Basculer Terminal</button>
+              <button type="button" data-action="toggle-agent">Basculer Panneau Agent</button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="atteindre">
+            <button class="menu-btn" type="button">Atteindre</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="goto-line">Aller à la ligne… <span>Ctrl+G</span></button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="executer">
+            <button class="menu-btn" type="button">Exécuter</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="run-active-file">Exécuter le fichier actif <span>F5</span></button>
+              <button type="button" data-action="warmup-qwen">Précharger Qwen 4 en RAM</button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="terminal">
+            <button class="menu-btn" type="button">Terminal</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="focus-terminal">Nouvelle commande PowerShell</button>
+              <button type="button" data-action="clear-terminal">Effacer le terminal</button>
+            </div>
+          </div>
+          <div class="menu-item" data-menu="aide">
+            <button class="menu-btn" type="button">Aide</button>
+            <div class="menu-dropdown">
+              <button type="button" data-action="show-help">Guide Secours Hors-Ligne (Qwen 4)</button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="titlebar-center" id="window-title">
+        Antigravity IDE — Secours Hors-Ligne (Qwen 4)
+      </div>
+
+      <div class="titlebar-right">
+        <button class="icon-btn" id="btn-layout-left" title="Afficher/Masquer l'Explorateur" type="button">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5.5" y1="2.5" x2="5.5" y2="13.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="icon-btn active" id="btn-layout-bottom" title="Afficher/Masquer le Panneau Inférieur" type="button">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="1.5" y1="9.5" x2="14.5" y2="9.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="icon-btn active" id="btn-layout-right" title="Afficher/Masquer le Panneau Agent" type="button">
+          <svg viewBox="0 0 16 16" width="15" height="15"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="10.5" y1="2.5" x2="10.5" y2="13.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-open-settings" title="Paramètres Hors-Ligne" type="button">
+          <svg viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="2.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CORPS PRINCIPAL -->
+    <div class="workbench">
+      <!-- BARRE D'ACTIVITÉ GAUCHE -->
+      <aside class="activitybar">
+        <div class="activitybar-top">
+          <button class="activity-btn" data-panel="explorer" title="Explorateur de fichiers" type="button">
+            <svg viewBox="0 0 24 24" width="21" height="21"><path d="M4 4h6l2 2h8a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="activity-btn" data-panel="search" title="Rechercher dans le dossier" type="button">
+            <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="activity-btn" data-panel="history" title="Historique des conversations" type="button">
+            <svg viewBox="0 0 24 24" width="21" height="21"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="4 4 4 9 9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="12 7 12 12 15.5 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="activity-btn" data-panel="tools" title="Exécution &amp; Profil Qwen 4" type="button">
+            <svg viewBox="0 0 24 24" width="21" height="21"><polygon points="6,4 19,12 6,20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="activitybar-bottom">
+          <button class="activity-btn" data-panel="settings" title="Paramètres Qwen 4" type="button">
+            <svg viewBox="0 0 24 24" width="21" height="21"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- TIROIR LATÉRAL GAUCHE (REPLIÉ PAR DÉFAUT COMME SUR LA CAPTURE) -->
+      <aside class="sidebar hidden" id="sidebar">
+        <div class="sidebar-header">
+          <span id="sidebar-title">EXPLORATEUR</span>
+          <div class="sidebar-actions">
+            <button class="mini-btn" id="btn-sidebar-newfile" title="Nouveau fichier" type="button">+</button>
+            <button class="mini-btn" id="btn-sidebar-refresh" title="Actualiser" type="button">↻</button>
+            <button class="mini-btn" id="btn-sidebar-close" title="Fermer" type="button">×</button>
+          </div>
+        </div>
+        <div class="sidebar-body" id="sidebar-body"></div>
+      </aside>
+
+      <!-- ZONE CENTRALE : ÉDITEUR + TERMINAL -->
+      <main class="center-column" id="center-column">
+        <!-- BARRE D'ONGLETS ÉDITEUR -->
+        <div class="editor-tabs-bar">
+          <div class="tabs-scroll" id="editor-tabs"></div>
+          <div class="editor-toolbar">
+            <button class="tool-pill-btn" id="btn-new-tab" title="Nouveau fichier" type="button">+</button>
+            <button class="tool-pill-btn" id="btn-run-file" title="Exécuter le fichier actif (F5)" type="button">▶</button>
+            <button class="tool-pill-btn" id="btn-save-file" title="Enregistrer (Ctrl+S)" type="button">💾</button>
+          </div>
+        </div>
+
+        <!-- FIL D'ARIANE -->
+        <div class="breadcrumbs" id="breadcrumbs"></div>
+
+        <!-- BARRE DE RECHERCHE DANS LE FICHIER (MASQUÉE PAR DÉFAUT) -->
+        <div class="find-bar hidden" id="find-bar">
+          <input type="text" id="find-input" placeholder="Rechercher dans le fichier…" />
+          <input type="text" id="replace-input" class="hidden" placeholder="Remplacer par…" />
+          <span id="find-count">0/0</span>
+          <button type="button" id="btn-find-next">Suivant</button>
+          <button type="button" id="btn-replace-one" class="hidden">Remplacer</button>
+          <button type="button" id="btn-find-close">×</button>
+        </div>
+
+        <!-- ÉDITEUR DE CODE + MINIMAP -->
+        <div class="editor-container" id="editor-container">
+          <div class="gutter" id="editor-gutter">1</div>
+          <div class="code-stage" id="code-stage">
+            <pre class="code-highlight" id="code-highlight" aria-hidden="true"></pre>
+            <textarea
+              id="code-textarea"
+              class="code-textarea"
+              spellcheck="false"
+              wrap="off"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+            ></textarea>
+          </div>
+          <div class="minimap-wrap" id="minimap-wrap" title="Aperçu rapide du fichier">
+            <canvas id="minimap-canvas"></canvas>
+            <div class="minimap-viewport" id="minimap-viewport"></div>
+          </div>
+        </div>
+
+        <!-- SÉPARATEUR REDIMENSIONNABLE ÉDITEUR / BAS -->
+        <div class="resizer-horizontal" id="resizer-bottom"></div>
+
+        <!-- PANNEAU INFÉRIEUR (PROBLÈMES, SORTIE, TERMINAL...) -->
+        <section class="bottom-panel" id="bottom-panel">
+          <div class="bottom-tabs-bar">
+            <div class="bottom-tabs" id="bottom-tabs">
+              <button class="bottom-tab" data-tab="problems" type="button">
+                Problèmes <span class="badge-count" id="problems-badge">0</span>
+              </button>
+              <button class="bottom-tab" data-tab="output" type="button">Sortie</button>
+              <button class="bottom-tab" data-tab="debug" type="button">Console de débogage</button>
+              <button class="bottom-tab active" data-tab="terminal" type="button">Terminal</button>
+              <button class="bottom-tab" data-tab="ports" type="button">Ports</button>
+              <button class="bottom-tab" data-tab="comments" type="button">Commentaires</button>
+            </div>
+            <div class="bottom-actions">
+              <button class="mini-btn" id="btn-clear-bottom" title="Effacer" type="button">⌫</button>
+              <button class="mini-btn" id="btn-close-bottom" title="Masquer le panneau" type="button">×</button>
+            </div>
+          </div>
+
+          <div class="bottom-content">
+            <!-- ONGLET TERMINAL -->
+            <div class="bottom-pane active" id="pane-terminal">
+              <div class="terminal-split">
+                <div class="terminal-main" id="terminal-main">
+                  <div class="terminal-output" id="terminal-output">
+                    <div class="term-muted">Antigravity PowerShell Hors-Ligne (UTF-8)</div>
+                    <div class="term-muted">Tapez une commande PowerShell locale ci-dessous.</div>
+                  </div>
+                  <div class="terminal-input-row">
+                    <span class="terminal-prompt" id="terminal-prompt">$ &gt;</span>
+                    <input
+                      type="text"
+                      id="terminal-input"
+                      class="terminal-input"
+                      placeholder="Commande PowerShell…"
+                      autocomplete="off"
+                    />
+                  </div>
+                </div>
+                <div class="terminal-shells">
+                  <div class="shell-item" id="shell-python-btn" title="Exécuter le fichier Python actif">
+                    <span class="shell-icon">&gt;_</span> Python
+                  </div>
+                  <div class="shell-item active" id="shell-ps-btn" title="Console PowerShell active">
+                    <span class="shell-icon">&gt;_</span> PowerShell
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ONGLET PROBLÈMES -->
+            <div class="bottom-pane" id="pane-problems">
+              <div class="pane-list" id="problems-list">Aucun problème détecté dans le fichier actif.</div>
+            </div>
+
+            <!-- ONGLET SORTIE -->
+            <div class="bottom-pane" id="pane-output">
+              <pre class="pane-pre" id="output-log">Prêt (mode hors-ligne 100 % local).</pre>
+            </div>
+
+            <!-- ONGLET CONSOLE DE DÉBOGAGE -->
+            <div class="bottom-pane" id="pane-debug">
+              <pre class="pane-pre" id="debug-log">Journal agent &amp; outils locaux Qwen 4.</pre>
+            </div>
+
+            <!-- ONGLET PORTS -->
+            <div class="bottom-pane" id="pane-ports">
+              <div class="pane-list" id="ports-list">Chargement des ports locaux…</div>
+            </div>
+
+            <!-- ONGLET COMMENTAIRES -->
+            <div class="bottom-pane" id="pane-comments">
+              <div class="pane-list">Notes locales hors-ligne : toutes vos modifications restent sur votre ordinateur.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- SÉPARATEUR REDIMENSIONNABLE CENTRE / AGENT -->
+      <div class="resizer-vertical" id="resizer-agent"></div>
+
+      <!-- PANNEAU DROIT : AGENT ANTIGRAVITY (QWEN 4) -->
+      <aside class="agent-panel" id="agent-panel">
+        <div class="agent-header">
+          <div class="agent-header-left">
+            <button class="icon-btn" id="btn-agent-history" title="Historique des conversations" type="button">
+              <svg viewBox="0 0 16 16" width="14" height="14"><rect x="2" y="2.5" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-agent-search" title="Rechercher dans le chat" type="button">
+              <svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="10.2" y1="10.2" x2="13.8" y2="13.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <span class="agent-title" id="agent-conv-title">Secours Hors-Ligne Qwen 4</span>
+          </div>
+          <div class="agent-header-right">
+            <div class="dropdown-wrap">
+              <button class="icon-btn" id="btn-agent-more" title="Options" type="button">⋮</button>
+              <div class="agent-menu hidden" id="agent-more-menu">
+                <button type="button" id="btn-export-chat">Exporter en Markdown</button>
+                <button type="button" id="btn-clear-chat">Effacer la conversation</button>
+              </div>
+            </div>
+            <button class="icon-btn" id="btn-new-chat" title="Nouvelle conversation" type="button">+</button>
+            <button class="icon-btn" id="btn-close-agent" title="Masquer le panneau Agent" type="button">×</button>
+          </div>
+        </div>
+
+        <div class="agent-search-bar hidden" id="agent-search-bar">
+          <input type="text" id="agent-search-input" placeholder="Filtrer les messages…" />
+          <button type="button" id="btn-agent-search-close">×</button>
+        </div>
+
+        <div class="agent-messages" id="agent-messages"></div>
+
+        <div class="agent-task-banner hidden" id="agent-task-banner">
+          <span class="spinner-dot"></span>
+          <span id="agent-task-text">1 task running</span>
+        </div>
+
+        <!-- CARTE DE SAISIE AGENT (FIDÈLE À LA CAPTURE) -->
+        <div class="agent-composer-wrap">
+          <div class="slash-popup hidden" id="slash-popup"></div>
+          <div class="context-chips" id="context-chips"></div>
+          <div class="composer-card">
+            <textarea
+              id="agent-input"
+              class="composer-textarea"
+              rows="2"
+              placeholder="Ask anything, @ to mention, / for act..."
+            ></textarea>
+            <div class="composer-footer">
+              <div class="composer-left">
+                <button class="composer-plus" id="btn-attach-file" title="Joindre le fichier actif ou choisir un fichier" type="button">+</button>
+                <div class="model-select-wrap">
+                  <select id="agent-mode-model" class="model-select" title="Mode et modèle local Ollama">
+                    <option value="agent|huihui_ai/qwen3.5-abliterated:2b">Agent Qwen 3.5 2B (Abliterated)</option>
+                    <option value="chat|huihui_ai/qwen3.5-abliterated:2b">Chat Qwen 3.5 2B (Abliterated)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="composer-right">
+                <button class="send-btn" id="btn-send-agent" title="Envoyer (Entrée)" type="button">→</button>
+                <button class="stop-btn hidden" id="btn-stop-agent" title="Arrêter la génération" type="button">■</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- BARRE D'ÉTAT BLEUE INFÉRIEURE -->
+    <footer class="statusbar">
+      <div class="statusbar-left">
+        <span class="status-remote" id="status-offline-badge" title="Mode autonome 100 % hors-ligne">⇄ Hors-Ligne</span>
+        <span class="status-item" id="status-problems" title="Erreurs et avertissements">⊗ 0 &nbsp;⚠ 0</span>
+        <span class="status-item" id="status-workspace">Projet Local</span>
+      </div>
+      <div class="statusbar-right">
+        <span class="status-item" id="status-user">👤 Local (Hors-Ligne)</span>
+        <span class="status-item clickable" id="status-cursor">L 1, col 1</span>
+        <span class="status-item">Espaces : 4</span>
+        <span class="status-item">UTF-8</span>
+        <span class="status-item">LF</span>
+        <span class="status-item" id="status-lang">{ } Python</span>
+        <span class="status-item">Antigravity Secours</span>
+        <span class="status-item" id="status-ollama">● Qwen 4</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODALE POLYVALENTE HORS-LIGNE (OUVRIR / PARAMÈTRES / AIDE / ALLER À LA LIGNE) -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modal-title">Information</span>
+        <button type="button" class="mini-btn" id="modal-close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

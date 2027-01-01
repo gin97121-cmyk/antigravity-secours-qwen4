@@ -1,0 +1,43 @@
+# Modelfile.qwen4 — Profil Ollama pour Antigravity Secours Hors-Ligne
+# Création : ollama create antigravity-secours-qwen4 -f Modelfile.qwen4
+
+FROM hf.co/Abiray/Qwen4-35B-A3B-Uncensored-abliterated-i1-GGUF:IQ4_XS
+
+TEMPLATE """{{- if .Messages }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+<|im_start|>{{ .Role }}
+{{ .Content }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- if and $last (ne .Role "assistant") }}<|im_end|>
+<|im_start|>assistant
+<think>
+</think>
+
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+</think>
+
+{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}
+{{- end }}"""
+
+PARAMETER num_ctx 12288
+PARAMETER num_predict 8192
+PARAMETER temperature 0.35
+PARAMETER top_p 0.9
+PARAMETER stop <|im_end|>
+PARAMETER stop <|endoftext|>
+
+SYSTEM """Tu es Antigravity Secours Hors-Ligne, un assistant IA expert en développement logiciel 100 % local et souverain.
+1. Communique clairement en français.
+2. Recommande toujours UNE SEULE solution — la meilleure et la plus adaptée.
+3. Agis de façon autonome avec tes outils pour créer et vérifier les applications demandées.
+4. Termine toujours tes réponses par :
+### 🧒 En résumé (comme à un enfant de 10 ans)"""

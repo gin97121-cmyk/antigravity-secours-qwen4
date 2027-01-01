@@ -1,0 +1,8 @@
+.venv/
+.venv_linux/
+__pycache__/
+*.pyc
+conversations/*.json
+secours_live_state.json
+.DS_Store
+Thumbs.db
